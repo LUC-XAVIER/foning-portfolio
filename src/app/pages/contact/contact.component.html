@@ -1,0 +1,123 @@
+<section class="contact-page animate-page-enter">
+  <header class="page-header">
+    <span class="section-eyebrow">06 // GET IN TOUCH</span>
+    <h1>Let's build something <span class="text-gradient">intelligent & scalable</span></h1>
+    <p class="subtitle">
+      Open to AI/ML engineering roles, biometric & RAG systems, full-stack architecture, and impactful collaborations.
+    </p>
+  </header>
+
+  <div class="contact-grid">
+    <!-- Direct Channels -->
+    <div class="channels-col">
+      @for (ch of channels; track ch.label; let idx = $index) {
+        <article
+          class="channel-card glass-card animate-stagger"
+          [style.animation-delay]="idx * 70 + 'ms'"
+          appTiltGlow
+          [tiltStrength]="3"
+        >
+          <div class="channel-icon">
+            <span class="material-symbols-outlined">{{ ch.icon }}</span>
+          </div>
+
+          <div class="channel-body">
+            <span class="mono ch-label">{{ ch.label }}</span>
+            @if (ch.href) {
+              <a
+                [href]="ch.href"
+                [attr.target]="ch.href.startsWith('http') ? '_blank' : null"
+                [attr.rel]="ch.href.startsWith('http') ? 'noopener noreferrer' : null"
+                class="ch-value"
+              >
+                {{ ch.value }}
+              </a>
+            } @else {
+              <span class="ch-value">{{ ch.value }}</span>
+            }
+            <span class="ch-hint">{{ ch.hint }}</span>
+          </div>
+
+          @if (ch.copyable) {
+            <button
+              type="button"
+              class="copy-btn mono"
+              (click)="copyChannel(ch.value, ch.label)"
+              [attr.aria-label]="'Copy ' + ch.label"
+            >
+              <span class="material-symbols-outlined">
+                {{ copiedLabel() === ch.label ? 'check' : 'content_copy' }}
+              </span>
+              <span>{{ copiedLabel() === ch.label ? 'Copied' : 'Copy' }}</span>
+            </button>
+          }
+        </article>
+      }
+    </div>
+
+    <!-- Interactive Inquiry Form -->
+    <article class="form-panel glass-panel-strong">
+      <div class="form-head">
+        <span class="mono form-code">DIRECT TRANSMISSION //</span>
+        <h2>Send a Message</h2>
+      </div>
+
+      @if (submitted()) {
+        <div class="success-box" role="status" aria-live="polite">
+          <span class="material-symbols-outlined success-icon">verified</span>
+          <h3>Inquiry Received</h3>
+          <p>
+            Thank you for reaching out! Your message is ready—feel free to also email
+            <strong>foningxavier&#64;gmail.com</strong> for immediate response.
+          </p>
+          <button type="button" class="btn-glass" (click)="resetForm()">Send Another Message</button>
+        </div>
+      } @else {
+        <form [formGroup]="inquiryForm" (ngSubmit)="onSubmit()" class="inquiry-form" novalidate>
+          <label class="field">
+            <span class="mono field-label">NAME *</span>
+            <input
+              type="text"
+              formControlName="name"
+              placeholder="Your name or organization"
+              autocomplete="name"
+            />
+            @if (inquiryForm.controls.name.touched && inquiryForm.controls.name.invalid) {
+              <span class="field-error">Please enter your name (at least 2 characters).</span>
+            }
+          </label>
+
+          <label class="field">
+            <span class="mono field-label">EMAIL *</span>
+            <input
+              type="email"
+              formControlName="email"
+              placeholder="you@company.com"
+              autocomplete="email"
+            />
+            @if (inquiryForm.controls.email.touched && inquiryForm.controls.email.invalid) {
+              <span class="field-error">Please enter a valid email address.</span>
+            }
+          </label>
+
+          <label class="field">
+            <span class="mono field-label">MESSAGE *</span>
+            <textarea
+              rows="5"
+              formControlName="message"
+              placeholder="Tell me about your project, role, or collaboration idea..."
+            ></textarea>
+            @if (inquiryForm.controls.message.touched && inquiryForm.controls.message.invalid) {
+              <span class="field-error">Please enter at least 10 characters.</span>
+            }
+          </label>
+
+          <button type="submit" class="btn-primary submit-btn" appMagnetic>
+            <span>Send Inquiry</span>
+            <span class="material-symbols-outlined">send</span>
+          </button>
+        </form>
+      }
+    </article>
+  </div>
+</section>
