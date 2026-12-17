@@ -1,0 +1,243 @@
+.stack-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+
+  h1 {
+    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    line-height: 1.12;
+  }
+
+  .subtitle {
+    max-width: 64ch;
+    font-size: 0.98rem;
+  }
+}
+
+.category-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.cat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  transition: all 220ms var(--ease-out-expo);
+
+  .material-symbols-outlined {
+    font-size: 16px;
+  }
+
+  .count {
+    padding: 0.1rem 0.42rem;
+    border-radius: var(--radius-full);
+    background: var(--primary-container);
+    font-size: 0.68rem;
+  }
+
+  &:hover {
+    border-color: var(--secondary);
+    color: var(--text-primary);
+    transform: translateY(-2px);
+  }
+
+  &.active {
+    background: linear-gradient(135deg, rgba(76, 125, 255, 0.22), rgba(56, 217, 245, 0.16));
+    border-color: var(--secondary);
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+}
+
+// Swipeable Card
+.stack-deck-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  border-color: color-mix(in srgb, var(--cat-accent) 34%, var(--glass-border));
+}
+
+.accent-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--cat-accent), transparent);
+}
+
+.stack-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.head-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+
+  h2 {
+    font-size: 1.38rem;
+    margin-bottom: 0.2rem;
+  }
+
+  p {
+    font-size: 0.86rem;
+    max-width: 44ch;
+  }
+}
+
+.cat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--cat-accent) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--cat-accent) 42%, transparent);
+  color: var(--cat-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.badge-count {
+  font-size: 0.7rem;
+  color: var(--secondary);
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: var(--secondary-container);
+}
+
+.logo-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(108px, 1fr));
+  gap: 0.75rem;
+}
+
+.logo-tile {
+  padding: 0.95rem 0.6rem;
+  border-radius: var(--radius-md);
+  background: var(--primary-container);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform 260ms var(--ease-spring),
+    border-color 220ms ease,
+    background 220ms ease,
+    box-shadow 260ms ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-5px) scale(1.04);
+    border-color: var(--cat-accent);
+    background: var(--glass-bg-hover);
+    box-shadow: 0 12px 24px -14px color-mix(in srgb, var(--cat-accent) 65%, transparent);
+  }
+}
+
+.tech-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.inspector-bar {
+  min-height: 54px;
+  padding: 0.7rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  transition: border-color 220ms ease;
+
+  &.has-item {
+    border-color: var(--cat-accent);
+  }
+}
+
+.inspector-content {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  animation: fadeSlideUp 220ms var(--ease-out-expo) both;
+}
+
+.inspector-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+
+  strong {
+    font-size: 0.86rem;
+    color: var(--text-primary);
+  }
+
+  span {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+  }
+}
+
+.used-in {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--secondary);
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: var(--secondary-container);
+}
+
+.inspector-placeholder {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+
+  .material-symbols-outlined {
+    font-size: 17px;
+    color: var(--secondary);
+  }
+}
+
+@media (max-width: 640px) {
+  .stack-deck-card {
+    padding: 1.2rem;
+  }
+
+  .logo-tiles-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

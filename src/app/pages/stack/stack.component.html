@@ -1,0 +1,96 @@
+<section class="stack-page animate-page-enter">
+  <header class="page-header">
+    <span class="section-eyebrow">05 // CAPABILITIES & TOOLS</span>
+    <h1>Interactive <span class="text-gradient">Tech Stack Deck</span></h1>
+    <p class="subtitle">
+      Switch or swipe across capability domains. Every tool is represented by its real logo—hover any tile to reveal its role and related systems.
+    </p>
+  </header>
+
+  <!-- Synced Category Selector Pills -->
+  <div class="category-pills">
+    @for (cat of categories; track cat.id; let idx = $index) {
+      <button
+        type="button"
+        class="cat-pill mono"
+        [class.active]="activeIndex() === idx"
+        (click)="selectCategory(idx)"
+      >
+        <span class="material-symbols-outlined">{{ cat.icon }}</span>
+        <span>{{ cat.title }}</span>
+        <span class="count">{{ cat.items.length }}</span>
+      </button>
+    }
+  </div>
+
+  <!-- Swipeable Category Deck -->
+  <app-swipe-deck
+    [items]="categories"
+    [activeIndex]="activeIndex()"
+    (activeIndexChange)="selectCategory($event)"
+    label="Tech Stack Category Swipe Deck"
+    minHeight="470px"
+  >
+    <ng-template let-category let-isActive="isActive">
+      <article
+        class="stack-deck-card glass-panel-strong"
+        [style.--cat-accent]="category.accent"
+        appTiltGlow
+        [disableTilt]="!isActive"
+        [tiltStrength]="3"
+      >
+        <div class="accent-bar"></div>
+
+        <div class="stack-card-head">
+          <div class="head-left">
+            <span class="cat-icon">
+              <span class="material-symbols-outlined">{{ category.icon }}</span>
+            </span>
+            <div>
+              <h2>{{ category.title }}</h2>
+              <p>{{ category.subtitle }}</p>
+            </div>
+          </div>
+          <span class="mono badge-count">{{ category.items.length }} TOOLS</span>
+        </div>
+
+        <div class="logo-tiles-grid">
+          @for (tech of category.items; track tech.name) {
+            <div
+              class="logo-tile"
+              tabindex="0"
+              (mouseenter)="onTechHover(tech)"
+              (mouseleave)="onTechHover(null)"
+              (focus)="onTechHover(tech)"
+              (blur)="onTechHover(null)"
+            >
+              <app-tech-logo [key]="tech.logoKey" size="lg" />
+              <span class="tech-name">{{ tech.name }}</span>
+            </div>
+          }
+        </div>
+
+        <!-- Live Hover Inspector Bar -->
+        <div class="inspector-bar" [class.has-item]="hoveredTech() !== null">
+          @if (hoveredTech(); as activeTech) {
+            <div class="inspector-content">
+              <app-tech-logo [key]="activeTech.logoKey" size="sm" />
+              <div class="inspector-text">
+                <strong>{{ activeTech.name }}</strong>
+                <span>{{ activeTech.role }}</span>
+              </div>
+              <span class="mono used-in">{{ activeTech.usedIn }}</span>
+            </div>
+          } @else {
+            <div class="inspector-placeholder mono">
+              <span class="material-symbols-outlined">touch_app</span>
+              <span>
+                {{ category.note || 'Hover any logo tile above to inspect usage context & projects' }}
+              </span>
+            </div>
+          }
+        </div>
+      </article>
+    </ng-template>
+  </app-swipe-deck>
+</section>
