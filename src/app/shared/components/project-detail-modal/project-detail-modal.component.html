@@ -1,0 +1,65 @@
+@if (project) {
+  <div class="modal-backdrop" (click)="onBackdropClick($event)" role="dialog" aria-modal="true">
+    <div class="modal-sheet glass-panel-strong">
+      <div class="modal-header">
+        <div class="header-meta">
+          <span class="glass-pill">{{ project.badge }}</span>
+          <span class="year-tag mono">{{ project.year }}</span>
+        </div>
+        <button type="button" class="close-btn" (click)="close.emit()" aria-label="Close project details">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <div class="modal-title-row">
+        <div class="project-emblem" [style.--emblem-accent]="project.accentColor">
+          <span class="material-symbols-outlined">{{ project.icon }}</span>
+        </div>
+        <div>
+          <h2>{{ project.title }}</h2>
+          <p class="lead">{{ project.summary }}</p>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-box">
+          <span class="box-label mono">01 // PROBLEM</span>
+          <p>{{ project.problem }}</p>
+        </div>
+        <div class="detail-box">
+          <span class="box-label mono">02 // SOLUTION</span>
+          <p>{{ project.solution }}</p>
+        </div>
+      </div>
+
+      <div class="detail-box arch-box">
+        <span class="box-label mono">03 // SYSTEM ARCHITECTURE</span>
+        <p class="mono arch-flow">{{ project.architecture }}</p>
+      </div>
+
+      <div class="highlights-section">
+        <span class="box-label mono">04 // KEY HIGHLIGHTS</span>
+        <ul>
+          @for (item of project.highlights; track item) {
+            <li>
+              <span class="material-symbols-outlined">check_circle</span>
+              <span>{{ item }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+
+      <div class="stack-section">
+        <span class="box-label mono">05 // TECHNOLOGIES USED</span>
+        <div class="stack-logos">
+          @for (tech of project.stack; track tech) {
+            <div class="logo-chip">
+              <app-tech-logo [name]="tech" size="sm" />
+              <span>{{ tech }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+}
