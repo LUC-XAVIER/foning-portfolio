@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 500" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="420" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D1B3E"/>
+      <stop offset="55%" stop-color="#142856"/>
+      <stop offset="100%" stop-color="#081229"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="60" y1="60" x2="360" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4C7DFF"/>
+      <stop offset="100%" stop-color="#38D9F5"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="38%" r="48%">
+      <stop offset="0%" stop-color="#38D9F5" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#4C7DFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="420" height="500" fill="url(#bgGrad)"/>
+  <rect width="420" height="500" fill="url(#halo)"/>
+
+  <!-- Blueprint Grid -->
+  <g stroke="#38D9F5" stroke-opacity="0.11" stroke-width="1">
+    <path d="M0 70H420M0 140H420M0 210H420M0 280H420M0 350H420M0 420H420"/>
+    <path d="M70 0V500M140 0V500M210 0V500M280 0V500M350 0V500"/>
+  </g>
+
+  <!-- Biometric Reticle Rings -->
+  <circle cx="210" cy="195" r="118" stroke="url(#accentGrad)" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="210" cy="195" r="92" stroke="#38D9F5" stroke-opacity="0.5" stroke-width="1.2"/>
+
+  <!-- Stylized Portrait Silhouette -->
+  <circle cx="210" cy="182" r="56" fill="#0B1633" stroke="url(#accentGrad)" stroke-width="2.5"/>
+  <path d="M108 424C116 338 152 290 210 290C268 290 304 338 312 424" fill="#0B1633" stroke="url(#accentGrad)" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Biometric Landmark Mesh over Portrait -->
+  <g stroke="#38D9F5" stroke-opacity="0.55" stroke-width="1">
+    <line x1="176" y1="168" x2="210" y2="148"/>
+    <line x1="244" y1="168" x2="210" y2="148"/>
+    <line x1="176" y1="168" x2="244" y2="168"/>
+    <line x1="176" y1="168" x2="210" y2="206"/>
+    <line x1="244" y1="168" x2="210" y2="206"/>
+    <line x1="210" y1="148" x2="210" y2="206"/>
+  </g>
+  <g fill="#38D9F5">
+    <circle cx="210" cy="148" r="3.5"/>
+    <circle cx="176" cy="168" r="3.5"/>
+    <circle cx="244" cy="168" r="3.5"/>
+    <circle cx="210" cy="206" r="3.5"/>
+  </g>
+
+  <!-- Initials Badge -->
+  <rect x="132" y="438" width="156" height="34" rx="17" fill="#070D1F" fill-opacity="0.82" stroke="#38D9F5" stroke-opacity="0.5"/>
+  <text x="210" y="460" text-anchor="middle" font-family="Space Mono, monospace" font-size="12" fill="#38D9F5" letter-spacing="1.8">PORTRAIT SLOT</text>
+</svg>
