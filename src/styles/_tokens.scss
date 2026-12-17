@@ -1,0 +1,121 @@
+// ============================================================================
+// Biometric Blueprint Design System — Theme Tokens (Dark & Light)
+// ============================================================================
+
+:root,
+[data-theme='dark'] {
+  // Core Brand & Accents
+  --accent-cobalt: #4c7dff;
+  --accent-cyan: #38d9f5;
+  --accent-navy: #0b2a6f;
+  --accent-violet: #7c5cff;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+
+  // Surfaces
+  --bg-surface: #070d1f;
+  --bg-surface-low: #0f1a36;
+  --bg-surface-mid: #142244;
+  --bg-surface-high: #1b2c56;
+
+  // Glassmorphism
+  --glass-bg: rgba(15, 26, 54, 0.56);
+  --glass-bg-strong: rgba(12, 21, 46, 0.78);
+  --glass-bg-hover: rgba(24, 41, 82, 0.72);
+  --glass-border: rgba(76, 125, 255, 0.22);
+  --glass-border-strong: rgba(56, 217, 245, 0.42);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 20px 50px -20px rgba(2, 6, 20, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --spotlight-color: rgba(56, 217, 245, 0.14);
+
+  // Typography Colors
+  --text-primary: #eef0ff;
+  --text-secondary: #a5aac3;
+  --text-muted: #71768d;
+  --text-on-accent: #070d1f;
+
+  // Structural Outlines & Grid
+  --border-subtle: rgba(113, 118, 141, 0.22);
+  --border-strong: rgba(76, 125, 255, 0.38);
+  --blueprint-grid: rgba(56, 217, 245, 0.055);
+  --blueprint-grid-accent: rgba(76, 125, 255, 0.11);
+
+  // Interactive States
+  --primary: #4c7dff;
+  --primary-hover: #6490ff;
+  --primary-container: rgba(76, 125, 255, 0.16);
+  --secondary: #38d9f5;
+  --secondary-container: rgba(56, 217, 245, 0.14);
+
+  color-scheme: dark;
+}
+
+[data-theme='light'] {
+  // Core Brand & Accents
+  --accent-cobalt: #1254d6;
+  --accent-cyan: #0891b2;
+  --accent-navy: #0b2a6f;
+  --accent-violet: #5b3df5;
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-error: #ba1a1a;
+
+  // Surfaces
+  --bg-surface: #f4f7fd;
+  --bg-surface-low: #ffffff;
+  --bg-surface-mid: #eaf0fa;
+  --bg-surface-high: #dde6f6;
+
+  // Glassmorphism
+  --glass-bg: rgba(255, 255, 255, 0.66);
+  --glass-bg-strong: rgba(255, 255, 255, 0.84);
+  --glass-bg-hover: rgba(255, 255, 255, 0.88);
+  --glass-border: rgba(11, 42, 111, 0.12);
+  --glass-border-strong: rgba(18, 84, 214, 0.34);
+  --glass-highlight: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 20px 44px -22px rgba(11, 22, 51, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --spotlight-color: rgba(18, 84, 214, 0.1);
+
+  // Typography Colors
+  --text-primary: #0b1633;
+  --text-secondary: #3f465e;
+  --text-muted: #5f6680;
+  --text-on-accent: #ffffff;
+
+  // Structural Outlines & Grid
+  --border-subtle: rgba(11, 22, 51, 0.1);
+  --border-strong: rgba(18, 84, 214, 0.3);
+  --blueprint-grid: rgba(18, 84, 214, 0.065);
+  --blueprint-grid-accent: rgba(8, 145, 178, 0.1);
+
+  // Interactive States
+  --primary: #0b2a6f;
+  --primary-hover: #1254d6;
+  --primary-container: rgba(18, 84, 214, 0.1);
+  --secondary: #0891b2;
+  --secondary-container: rgba(8, 145, 178, 0.12);
+
+  color-scheme: light;
+}
+
+// Typography & Radii Tokens
+:root {
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-theme: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --sidebar-width: 248px;
+  --sidebar-collapsed: 78px;
+  --topbar-height: 64px;
+}
