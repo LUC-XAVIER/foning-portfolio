@@ -1,0 +1,59 @@
+.tech-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+
+  i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  svg {
+    display: block;
+  }
+}
+
+.size-sm {
+  width: 20px;
+  height: 20px;
+
+  i {
+    font-size: 18px;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.size-md {
+  width: 28px;
+  height: 28px;
+
+  i {
+    font-size: 26px;
+  }
+
+  svg {
+    width: 26px;
+    height: 26px;
+  }
+}
+
+.size-lg {
+  width: 40px;
+  height: 40px;
+
+  i {
+    font-size: 36px;
+  }
+
+  svg {
+    width: 36px;
+    height: 36px;
+  }
+}
