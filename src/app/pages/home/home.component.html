@@ -1,0 +1,141 @@
+<section class="home-page animate-page-enter">
+  <!-- Hero Glass Container with Enhanced Moving Biometric Animation -->
+  <div class="hero-stage glass-panel">
+    <app-biometric-canvas intensity="hero" />
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <div class="telemetry-row">
+          <span class="glass-pill">
+            <span class="material-symbols-outlined">location_on</span>
+            {{ profile.location }} · {{ profile.coordinates }}
+          </span>
+          <span class="glass-pill accent-pill">
+            {{ profile.academicStatus }}
+          </span>
+        </div>
+
+        <h1 class="hero-name">
+          FONING LACKMATA
+          <span class="text-gradient">Luc-Xavier</span>
+        </h1>
+
+        <p class="hero-tagline">
+          {{ profile.taglineLead }}
+          <strong>{{ profile.highlights[0] }}</strong>,
+          <strong>{{ profile.highlights[1] }}</strong>, and
+          <strong>{{ profile.highlights[2] }}</strong>.
+        </p>
+
+        <div class="hero-actions">
+          <a routerLink="/projects" class="btn-primary" appMagnetic>
+            <span>Explore Projects</span>
+            <span class="material-symbols-outlined">arrow_forward</span>
+          </a>
+          <a routerLink="/contact" class="btn-glass" appMagnetic>
+            <span class="material-symbols-outlined">mail</span>
+            <span>Contact & CV</span>
+          </a>
+        </div>
+
+        <div class="hero-mini-logos" aria-label="Core technologies">
+          <span class="mini-label mono">CORE STACK //</span>
+          @for (tech of spotlightStack; track tech) {
+            <span class="mini-logo-badge" [title]="tech">
+              <app-tech-logo [name]="tech" size="sm" />
+            </span>
+          }
+        </div>
+      </div>
+
+      <!-- Dedicated Biometric Portrait Frame -->
+      <div class="portrait-column">
+        <div class="portrait-frame glass-panel" appTiltGlow [tiltStrength]="7">
+          <span class="corner tl"></span>
+          <span class="corner tr"></span>
+          <span class="corner bl"></span>
+          <span class="corner br"></span>
+          <div class="scan-line" aria-hidden="true"></div>
+
+          <img
+            src="assets/profile-placeholder.svg"
+            alt="Luc-Xavier Foning portrait placeholder"
+            class="portrait-img"
+          />
+
+          <div class="portrait-overlay">
+            <span class="mono overlay-tag">ID // LX-2026</span>
+            <span class="overlay-hint">Drop your photo into public/assets/profile-placeholder.svg</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Glassmorphic System Profile Dashboard (Minimal at rest, hover to reveal details) -->
+  <div class="dashboard-section">
+    <div class="section-head">
+      <div>
+        <span class="section-eyebrow">SYSTEM PROFILE · {{ profile.version }}</span>
+        <h2>Interactive Glass Dashboard</h2>
+      </div>
+      <span class="hover-cue mono">
+        <span class="material-symbols-outlined">touch_app</span>
+        Hover cards to inspect details
+      </span>
+    </div>
+
+    <div class="telemetry-grid">
+      @for (card of telemetry; track card.label; let idx = $index) {
+        <a
+          [routerLink]="card.route || '/about'"
+          class="telemetry-card glass-card animate-stagger"
+          [style.animation-delay]="idx * 70 + 'ms'"
+          appTiltGlow
+        >
+          <div class="card-top">
+            <span class="card-icon">
+              <span class="material-symbols-outlined">{{ card.icon }}</span>
+            </span>
+            <span class="card-label mono">{{ card.label }}</span>
+          </div>
+
+          <h3 class="card-value">{{ card.value }}</h3>
+
+          <!-- Progressive Hover-Reveal Content -->
+          <div class="hover-reveal">
+            <p>{{ card.detail }}</p>
+            <span class="reveal-link mono">
+              Open section
+              <span class="material-symbols-outlined">arrow_outward</span>
+            </span>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+
+  <!-- Quick Multi-Page Portals -->
+  <div class="portals-grid">
+    @for (portal of quickPortals; track portal.code; let idx = $index) {
+      <a
+        [routerLink]="portal.route"
+        class="portal-card glass-card animate-stagger"
+        [style.animation-delay]="(idx + 4) * 70 + 'ms'"
+        appTiltGlow
+      >
+        <div class="portal-head">
+          <span class="portal-code mono">{{ portal.code }} //</span>
+          <span class="portal-metric mono">{{ portal.metric }}</span>
+        </div>
+        <div class="portal-main">
+          <span class="material-symbols-outlined portal-icon">{{ portal.icon }}</span>
+          <h3>{{ portal.title }}</h3>
+        </div>
+        <div class="hover-reveal">
+          <p>{{ portal.hint }}</p>
+        </div>
+      </a>
+    }
+  </div>
+</section>
