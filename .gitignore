@@ -3,11 +3,13 @@ node_modules/
 .pnp
 .pnp.js
 
-# Build outputs
+# Build outputs & Angular cache
 dist/
 build/
 .next/
 out/
+/.angular/
+/out-tsc/
 
 # Environment variables
 .env
