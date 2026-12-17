@@ -1,0 +1,114 @@
+<div class="app-shell bg-blueprint-grid" [class.sidebar-collapsed]="sidebarCollapsed()">
+  <!-- Desktop Collapsible Glass Sidebar -->
+  <aside class="glass-sidebar glass-panel-strong" aria-label="Primary navigation">
+    <div class="sidebar-brand">
+      <a routerLink="/" class="brand-link" (click)="closeMobileMenu()">
+        <span class="brand-badge">{{ profile.brandInitials }}</span>
+        @if (!sidebarCollapsed()) {
+          <div class="brand-text">
+            <strong>Luc-Xavier</strong>
+            <span class="mono">{{ profile.version }} · AI/FS</span>
+          </div>
+        }
+      </a>
+      <button
+        type="button"
+        class="collapse-btn"
+        (click)="toggleCollapse()"
+        [attr.aria-label]="sidebarCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+      >
+        <span class="material-symbols-outlined">
+          {{ sidebarCollapsed() ? 'chevron_right' : 'chevron_left' }}
+        </span>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      @for (item of navItems; track item.route) {
+        <a
+          [routerLink]="item.route"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: !!item.exact }"
+          class="nav-item"
+          [title]="item.label"
+        >
+          <span class="material-symbols-outlined nav-icon">{{ item.icon }}</span>
+          @if (!sidebarCollapsed()) {
+            <span class="nav-label">{{ item.label }}</span>
+            <span class="nav-code mono">{{ item.code }}</span>
+          }
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      @if (!sidebarCollapsed()) {
+        <div class="status-chip mono">
+          <span class="pulse-dot"></span>
+          <span>YAOUNDÉ · ONLINE</span>
+        </div>
+      }
+      <app-theme-toggle [compact]="sidebarCollapsed()" />
+    </div>
+  </aside>
+
+  <!-- Mobile Glass Header -->
+  <header class="mobile-topbar glass-panel-strong">
+    <a routerLink="/" class="brand-link" (click)="closeMobileMenu()">
+      <span class="brand-badge">{{ profile.brandInitials }}</span>
+      <span class="mobile-name">Luc-Xavier</span>
+    </a>
+    <div class="mobile-actions">
+      <app-theme-toggle [compact]="true" />
+      <button
+        type="button"
+        class="menu-btn glass-panel"
+        (click)="toggleMobileMenu()"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="material-symbols-outlined">
+          {{ mobileMenuOpen() ? 'close' : 'menu' }}
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Over Drawer -->
+  @if (mobileMenuOpen()) {
+    <div class="mobile-drawer-backdrop" (click)="closeMobileMenu()">
+      <nav class="mobile-drawer glass-panel-strong" (click)="$event.stopPropagation()">
+        @for (item of navItems; track item.route) {
+          <a
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: !!item.exact }"
+            class="nav-item"
+            (click)="closeMobileMenu()"
+          >
+            <span class="material-symbols-outlined nav-icon">{{ item.icon }}</span>
+            <span class="nav-label">{{ item.label }}</span>
+            <span class="nav-code mono">{{ item.code }}</span>
+          </a>
+        }
+      </nav>
+    </div>
+  }
+
+  <!-- Main Content Stage -->
+  <div class="main-stage">
+    <main class="page-outlet">
+      <router-outlet />
+    </main>
+
+    <footer class="shell-footer">
+      <span class="mono">© 2026 {{ profile.fullName }} · {{ profile.location }}</span>
+      <div class="footer-links">
+        <a routerLink="/projects">Projects</a>
+        <a href="mailto:foningxavier@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/foning-luc-xavier-b11a84291" target="_blank" rel="noopener noreferrer">
+          LinkedIn
+        </a>
+      </div>
+    </footer>
+  </div>
+</div>
