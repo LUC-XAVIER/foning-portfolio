@@ -1,0 +1,54 @@
+<div
+  class="swipe-deck"
+  tabindex="0"
+  role="region"
+  [attr.aria-label]="label"
+  (pointerdown)="onPointerDown($event)"
+  (pointermove)="onPointerMove($event)"
+  (pointerup)="onPointerUp()"
+  (pointercancel)="onPointerUp()"
+  (pointerleave)="onPointerUp()"
+>
+  <div class="deck-stage" [style.min-height]="minHeight" [class.dragging]="isDragging()">
+    @for (item of items; track $index) {
+      <div
+        class="deck-slot"
+        [class.is-active]="$index === current()"
+        [ngStyle]="getCardStyle($index)"
+        (click)="$index !== current() && select($index)"
+      >
+        <ng-container
+          [ngTemplateOutlet]="cardTemplate"
+          [ngTemplateOutletContext]="{ $implicit: item, index: $index, isActive: $index === current() }"
+        ></ng-container>
+      </div>
+    }
+  </div>
+
+  <div class="deck-controls">
+    <button type="button" class="nav-btn glass-panel" (click)="prev()" aria-label="Previous card">
+      <span class="material-symbols-outlined">arrow_back</span>
+    </button>
+
+    <div class="deck-dots" role="tablist">
+      @for (item of items; track $index) {
+        <button
+          type="button"
+          class="dot"
+          [class.active]="$index === current()"
+          (click)="select($index)"
+          [attr.aria-label]="'Go to item ' + ($index + 1)"
+          [attr.aria-selected]="$index === current()"
+        ></button>
+      }
+    </div>
+
+    <div class="deck-counter mono">
+      {{ (current() + 1).toString().padStart(2, '0') }} / {{ items.length.toString().padStart(2, '0') }}
+    </div>
+
+    <button type="button" class="nav-btn glass-panel" (click)="next()" aria-label="Next card">
+      <span class="material-symbols-outlined">arrow_forward</span>
+    </button>
+  </div>
+</div>

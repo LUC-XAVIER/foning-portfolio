@@ -1,0 +1,109 @@
+.swipe-deck {
+  position: relative;
+  width: 100%;
+  outline: none;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.deck-stage {
+  position: relative;
+  width: 100%;
+  perspective: 1400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 1.5rem 0 2rem;
+  cursor: grab;
+
+  &.dragging {
+    cursor: grabbing;
+
+    .deck-slot {
+      transition: none;
+    }
+  }
+}
+
+.deck-slot {
+  position: absolute;
+  width: min(560px, 88%);
+  transform-style: preserve-3d;
+  transition:
+    transform 520ms var(--ease-out-expo),
+    opacity 420ms ease,
+    filter 380ms ease;
+
+  &:not(.is-active) {
+    cursor: pointer;
+    filter: saturate(0.75);
+
+    &:hover {
+      filter: saturate(1);
+    }
+  }
+}
+
+.deck-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  padding: 0;
+
+  &:hover {
+    border-color: var(--secondary);
+    color: var(--secondary);
+    transform: translateY(-2px);
+  }
+}
+
+.deck-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: var(--radius-full);
+  border: none;
+  padding: 0;
+  background: var(--border-strong);
+  transition:
+    width 320ms var(--ease-out-expo),
+    background 260ms ease,
+    box-shadow 260ms ease;
+
+  &.active {
+    width: 28px;
+    background: linear-gradient(90deg, var(--accent-cobalt), var(--accent-cyan));
+    box-shadow: 0 0 14px rgba(56, 217, 245, 0.55);
+  }
+}
+
+.deck-counter {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 640px) {
+  .deck-slot {
+    width: 94%;
+  }
+}
