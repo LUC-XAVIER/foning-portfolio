@@ -1,0 +1,142 @@
+<section class="experience-page animate-page-enter">
+  <header class="page-header">
+    <span class="section-eyebrow">02 // INDUSTRY & DEEP-DIVE CASE STUDIES</span>
+    <h1>Production internships & <span class="text-gradient">system architectures</span></h1>
+    <p class="subtitle">
+      Hover or click any timeline milestone to expand full deliverables, and inspect the live biometric & RAG pipelines below.
+    </p>
+  </header>
+
+  <!-- Vertical Animated Experience Timeline -->
+  <div class="timeline-wrap">
+    <div class="timeline-rail" aria-hidden="true"></div>
+
+    @for (exp of experiences; track exp.id; let idx = $index) {
+      <article
+        class="timeline-card glass-card animate-stagger"
+        [class.is-pinned]="pinnedExpId() === exp.id"
+        [style.animation-delay]="idx * 90 + 'ms'"
+        (click)="togglePin(exp.id)"
+        appTiltGlow
+        [tiltStrength]="2.5"
+      >
+        <div class="timeline-node" aria-hidden="true"></div>
+
+        <div class="exp-top">
+          <div>
+            <span class="mono exp-sector">{{ exp.sector }}</span>
+            <h3>{{ exp.company }}</h3>
+            <p class="exp-role">{{ exp.role }}</p>
+          </div>
+          <span class="mono exp-period">{{ exp.period }}</span>
+        </div>
+
+        <p class="exp-hook">{{ exp.shortHook }}</p>
+
+        <div class="hover-reveal">
+          <ul class="exp-bullets">
+            @for (item of exp.highlights; track item) {
+              <li>
+                <span class="material-symbols-outlined">chevron_right</span>
+                <span>{{ item }}</span>
+              </li>
+            }
+          </ul>
+
+          <div class="exp-stack">
+            @for (tech of exp.stack; track tech) {
+              <span class="mini-chip">
+                <app-tech-logo [name]="tech" size="sm" />
+                <span>{{ tech }}</span>
+              </span>
+            }
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+
+  <!-- Featured Case Studies with Animated Pipelines -->
+  <div class="case-studies-section">
+    <div class="section-head">
+      <span class="section-eyebrow">03 // FEATURED DEEP DIVES</span>
+      <h2>Interactive Case Studies</h2>
+    </div>
+
+    <div class="cases-grid">
+      @for (study of caseStudies; track study.id) {
+        <article class="case-card glass-panel" appTiltGlow [tiltStrength]="2">
+          <div class="case-meta">
+            <span class="mono case-code">{{ study.code }}</span>
+            <span class="glass-pill">{{ study.badge }}</span>
+          </div>
+
+          <h3>{{ study.title }}</h3>
+          <p class="case-summary">{{ study.shortSummary }}</p>
+
+          <!-- Animated Visual Pipeline Flow -->
+          <div class="pipeline-box">
+            <span class="mono pipeline-title">{{ study.pipelineTitle }}</span>
+            <div class="pipeline-flow">
+              @for (step of study.pipelineSteps; track step.label; let last = $last) {
+                <div class="pipe-node">
+                  <span class="material-symbols-outlined">{{ step.icon }}</span>
+                  <strong>{{ step.label }}</strong>
+                  <span class="mono sub">{{ step.sublabel }}</span>
+                </div>
+                @if (!last) {
+                  <div class="pipe-connector" aria-hidden="true">
+                    <span class="pipe-pulse"></span>
+                  </div>
+                }
+              }
+            </div>
+          </div>
+
+          <!-- 4-Tab Inspector -->
+          <div class="case-tabs" role="tablist">
+            @for (tab of tabOptions; track tab.id) {
+              <button
+                type="button"
+                role="tab"
+                class="tab-btn mono"
+                [class.active]="getTab(study.id) === tab.id"
+                [attr.aria-selected]="getTab(study.id) === tab.id"
+                (click)="setTab(study.id, tab.id)"
+              >
+                {{ tab.label }}
+              </button>
+            }
+          </div>
+
+          <div class="tab-panel">
+            @switch (getTab(study.id)) {
+              @case ('problem') {
+                <h4>{{ study.problemTitle }}</h4>
+                <p>{{ study.problem }}</p>
+              }
+              @case ('solution') {
+                <h4>{{ study.solutionTitle }}</h4>
+                <p>{{ study.solution }}</p>
+              }
+              @case ('architecture') {
+                <h4>{{ study.architectureTitle }}</h4>
+                <p class="mono arch-text">{{ study.architecture }}</p>
+              }
+              @case ('stack') {
+                <div class="case-stack-logos">
+                  @for (tech of study.stack; track tech) {
+                    <div class="stack-pill">
+                      <app-tech-logo [name]="tech" size="sm" />
+                      <span>{{ tech }}</span>
+                    </div>
+                  }
+                </div>
+              }
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>
