@@ -59,8 +59,7 @@
           [style.--card-accent]="project.accentColor"
           [class.is-active]="isActive"
           appTiltGlow
-          [disableTilt]="!isActive"
-          [tiltStrength]="4"
+          [disableTilt]="true"
         >
           <div class="card-glow-bar"></div>
 
@@ -98,6 +97,7 @@
             <button
               type="button"
               class="btn-primary inspect-btn"
+              (pointerdown)="$event.stopPropagation()"
               (click)="openDetails(project, $event)"
             >
               <span>Inspect Details</span>

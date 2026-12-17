@@ -11,6 +11,14 @@
     justify-content: center;
   }
 
+  i.devicon-angular-plain {
+    color: #dd0031;
+  }
+
+  i.devicon-express-original {
+    color: var(--text-primary);
+  }
+
   svg {
     display: block;
   }
