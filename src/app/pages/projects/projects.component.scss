@@ -1,0 +1,316 @@
+.projects-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.page-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+
+  h1 {
+    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
+    line-height: 1.12;
+  }
+
+  .subtitle {
+    margin-top: 0.5rem;
+    max-width: 62ch;
+    font-size: 0.98rem;
+  }
+}
+
+.view-toggle {
+  display: inline-flex;
+  padding: 0.3rem;
+  border-radius: var(--radius-full);
+  gap: 0.25rem;
+}
+
+.mode-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-full);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  transition: background 220ms ease, color 220ms ease;
+
+  .material-symbols-outlined {
+    font-size: 17px;
+  }
+
+  &.active {
+    background: linear-gradient(135deg, var(--accent-cobalt), var(--accent-cyan));
+    color: #061024;
+    font-weight: 700;
+
+    [data-theme='light'] & {
+      color: #ffffff;
+      background: linear-gradient(135deg, #0b2a6f, #1254d6);
+    }
+  }
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.filter-pill {
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  transition: all 220ms var(--ease-out-expo);
+
+  &:hover {
+    border-color: var(--secondary);
+    color: var(--text-primary);
+    transform: translateY(-1px);
+  }
+
+  &.active {
+    background: var(--secondary-container);
+    border-color: var(--secondary);
+    color: var(--secondary);
+    font-weight: 700;
+  }
+}
+
+// 3D Deck Card
+.project-deck-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  border-color: color-mix(in srgb, var(--card-accent) 34%, var(--glass-border));
+
+  &:hover .deck-reveal {
+    max-height: 240px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-glow-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--card-accent), transparent);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.year {
+  font-size: 0.74rem;
+  color: var(--secondary);
+  font-weight: 700;
+}
+
+.card-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+
+  h2 {
+    font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+    margin-bottom: 0.35rem;
+  }
+}
+
+.project-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--card-accent) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--card-accent) 45%, transparent);
+  color: var(--card-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  .material-symbols-outlined {
+    font-size: 26px;
+  }
+
+  &.small {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+
+    .material-symbols-outlined {
+      font-size: 21px;
+    }
+  }
+}
+
+.hook {
+  font-size: 0.94rem;
+  color: var(--text-secondary);
+}
+
+.deck-reveal {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(8px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  transition:
+    max-height 400ms var(--ease-out-expo),
+    opacity 300ms ease,
+    transform 340ms var(--ease-out-expo);
+}
+
+.summary {
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.logos-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.logo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.32rem 0.65rem;
+  border-radius: var(--radius-full);
+  background: var(--primary-container);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  color: var(--text-primary);
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+}
+
+.hint-text {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.inspect-btn {
+  padding: 0.6rem 1.1rem;
+  font-size: 0.84rem;
+
+  .material-symbols-outlined {
+    font-size: 17px;
+  }
+}
+
+// Compact Hover Grid Mode
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+
+.grid-project-card {
+  padding: 1.35rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+
+  h3 {
+    font-size: 1.08rem;
+  }
+
+  &:hover .grid-hover-reveal {
+    max-height: 100px;
+    opacity: 1;
+    margin-top: 0.5rem;
+  }
+}
+
+.badge-inline {
+  font-size: 0.68rem;
+  color: var(--secondary);
+  letter-spacing: 0.08em;
+}
+
+.grid-hover-reveal {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  transition:
+    max-height 340ms var(--ease-out-expo),
+    opacity 260ms ease,
+    margin-top 260ms ease;
+}
+
+.logo-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--primary-container);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.inspect-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  color: var(--secondary);
+  font-weight: 700;
+
+  .material-symbols-outlined {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-deck-card {
+    padding: 1.25rem;
+  }
+}

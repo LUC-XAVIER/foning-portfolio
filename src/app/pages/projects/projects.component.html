@@ -1,0 +1,151 @@
+<section class="projects-page animate-page-enter">
+  <header class="page-header">
+    <div>
+      <span class="section-eyebrow">04 // SELECTED SYSTEMS ({{ filteredProjects().length }})</span>
+      <h1>Interactive <span class="text-gradient">Projects Deck</span></h1>
+      <p class="subtitle">
+        Swipe or switch through cards with drag, arrows, or keyboard. Hover any card to reveal stack & summary, or inspect full architecture.
+      </p>
+    </div>
+
+    <div class="view-toggle glass-panel">
+      <button
+        type="button"
+        class="mode-btn mono"
+        [class.active]="viewMode() === 'deck'"
+        (click)="viewMode.set('deck')"
+      >
+        <span class="material-symbols-outlined">view_carousel</span>
+        Swipe Deck
+      </button>
+      <button
+        type="button"
+        class="mode-btn mono"
+        [class.active]="viewMode() === 'grid'"
+        (click)="viewMode.set('grid')"
+      >
+        <span class="material-symbols-outlined">grid_view</span>
+        Hover Grid
+      </button>
+    </div>
+  </header>
+
+  <!-- Category Filters -->
+  <div class="filter-bar">
+    @for (cat of categories; track cat) {
+      <button
+        type="button"
+        class="filter-pill mono"
+        [class.active]="selectedCategory() === cat"
+        (click)="setCategory(cat)"
+      >
+        {{ cat }}
+      </button>
+    }
+  </div>
+
+  <!-- 3D Swipeable Card Deck Mode -->
+  @if (viewMode() === 'deck') {
+    <app-swipe-deck
+      [items]="filteredProjects()"
+      [activeIndex]="activeDeckIndex()"
+      (activeIndexChange)="activeDeckIndex.set($event)"
+      label="Projects 3D Swipe Deck"
+      minHeight="440px"
+    >
+      <ng-template let-project let-isActive="isActive">
+        <article
+          class="project-deck-card glass-panel-strong"
+          [style.--card-accent]="project.accentColor"
+          [class.is-active]="isActive"
+          appTiltGlow
+          [disableTilt]="!isActive"
+          [tiltStrength]="4"
+        >
+          <div class="card-glow-bar"></div>
+
+          <div class="card-top">
+            <span class="glass-pill">{{ project.badge }}</span>
+            <span class="mono year">{{ project.year }}</span>
+          </div>
+
+          <div class="card-hero">
+            <div class="project-icon">
+              <span class="material-symbols-outlined">{{ project.icon }}</span>
+            </div>
+            <div>
+              <h2>{{ project.title }}</h2>
+              <p class="hook">{{ project.shortHook }}</p>
+            </div>
+          </div>
+
+          <!-- Hover-reveal summary & real tech logos -->
+          <div class="deck-reveal">
+            <p class="summary">{{ project.summary }}</p>
+
+            <div class="logos-row">
+              @for (tech of project.stack; track tech) {
+                <span class="logo-badge" [title]="tech">
+                  <app-tech-logo [name]="tech" size="sm" />
+                  <span>{{ tech }}</span>
+                </span>
+              }
+            </div>
+          </div>
+
+          <div class="card-footer">
+            <span class="mono hint-text">Hover for overview · Click to inspect</span>
+            <button
+              type="button"
+              class="btn-primary inspect-btn"
+              (click)="openDetails(project, $event)"
+            >
+              <span>Inspect Details</span>
+              <span class="material-symbols-outlined">open_in_full</span>
+            </button>
+          </div>
+        </article>
+      </ng-template>
+    </app-swipe-deck>
+  } @else {
+    <!-- Compact Hover-Reveal Grid Mode -->
+    <div class="projects-grid">
+      @for (project of filteredProjects(); track project.id; let idx = $index) {
+        <article
+          class="grid-project-card glass-card animate-stagger"
+          [style.--card-accent]="project.accentColor"
+          [style.animation-delay]="idx * 55 + 'ms'"
+          (click)="openDetails(project)"
+          appTiltGlow
+        >
+          <div class="card-top">
+            <span class="project-icon small">
+              <span class="material-symbols-outlined">{{ project.icon }}</span>
+            </span>
+            <span class="mono year">{{ project.year }}</span>
+          </div>
+
+          <span class="mono badge-inline">{{ project.badge }}</span>
+          <h3>{{ project.title }}</h3>
+          <p class="hook">{{ project.shortHook }}</p>
+
+          <div class="grid-hover-reveal">
+            <div class="logos-row compact">
+              @for (tech of project.stack.slice(0, 4); track tech) {
+                <span class="logo-dot" [title]="tech">
+                  <app-tech-logo [name]="tech" size="sm" />
+                </span>
+              }
+            </div>
+            <span class="mono inspect-link">
+              Inspect architecture
+              <span class="material-symbols-outlined">arrow_outward</span>
+            </span>
+          </div>
+        </article>
+      }
+    </div>
+  }
+
+  <app-project-detail-modal [project]="selectedProject()" (close)="closeDetails()" />
+</section>
