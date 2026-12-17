@@ -1,0 +1,122 @@
+<section class="about-page animate-page-enter">
+  <header class="page-header">
+    <span class="section-eyebrow">01 // ENGINEERING PROFILE & CREDENTIALS</span>
+    <h1>Combining software architecture with <span class="text-gradient">applied AI/ML</span></h1>
+    <p class="subtitle">{{ profile.shortBio }}</p>
+  </header>
+
+  <!-- Bio + Awards Bento Row -->
+  <div class="bento-top">
+    <article class="glass-card bio-card" appTiltGlow [tiltStrength]="3">
+      <div class="card-header">
+        <span class="mono tag">PROFILE BRIEF</span>
+        <button type="button" class="expand-pill mono" (click)="toggleBio()">
+          {{ bioExpanded() ? 'Show Less' : 'Read Full Bio' }}
+          <span class="material-symbols-outlined">
+            {{ bioExpanded() ? 'expand_less' : 'expand_more' }}
+          </span>
+        </button>
+      </div>
+
+      <p class="lead-p">{{ profile.fullBioParagraphs[0] }}</p>
+
+      @if (bioExpanded()) {
+        <p class="extra-p">{{ profile.fullBioParagraphs[1] }}</p>
+      }
+
+      <div class="soft-skills-row">
+        @for (skill of profile.softSkills; track skill.name) {
+          <div class="soft-skill-tile">
+            <strong>{{ skill.name }}</strong>
+            <div class="hover-reveal">
+              <p>{{ skill.detail }}</p>
+            </div>
+          </div>
+        }
+      </div>
+    </article>
+
+    <div class="awards-stack">
+      @for (award of awards; track award.title) {
+        <article class="glass-card award-card" appTiltGlow>
+          <div class="award-head">
+            <span class="award-icon">
+              <span class="material-symbols-outlined">{{ award.icon }}</span>
+            </span>
+            <span class="mono award-years">{{ award.years }}</span>
+          </div>
+          <h3>{{ award.title }}</h3>
+          <p class="award-sub">{{ award.achievement }}</p>
+          <div class="hover-reveal">
+            <p class="award-detail">{{ award.details }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+
+  <!-- Education & Verified Certificates -->
+  <div class="credentials-grid">
+    <div class="col-block">
+      <div class="block-head">
+        <span class="section-eyebrow">ACADEMIC TRACK</span>
+        <h2>Education</h2>
+      </div>
+      <div class="edu-list">
+        @for (edu of education; track edu.institution) {
+          <article class="glass-card edu-card" appTiltGlow [tiltStrength]="3">
+            <div class="edu-top">
+              <h3>{{ edu.institution }}</h3>
+              <span class="mono period-badge">{{ edu.period }}</span>
+            </div>
+            <p class="degree">{{ edu.degree }}</p>
+            <div class="hover-reveal">
+              <p class="edu-note">{{ edu.highlights }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+
+    <div class="col-block">
+      <div class="block-head">
+        <span class="section-eyebrow">VERIFIED CREDENTIALS</span>
+        <h2>Certificates</h2>
+      </div>
+      <div class="cert-grid">
+        @for (cert of certificates; track cert.title) {
+          <article class="glass-card cert-card" appTiltGlow>
+            <div class="cert-top">
+              <span class="cert-icon">
+                <span class="material-symbols-outlined">{{ cert.icon }}</span>
+              </span>
+              <span class="mono cert-year">{{ cert.year }}</span>
+            </div>
+            <h3>{{ cert.title }}</h3>
+            <span class="cert-issuer mono">{{ cert.issuer }}</span>
+            <div class="hover-reveal">
+              <p class="cert-summary">{{ cert.summary }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Outside Engineering -->
+  <div class="interests-panel glass-panel">
+    <div class="interests-head">
+      <span class="section-eyebrow">OUTSIDE ENGINEERING</span>
+      <span class="mono hint">Hover any interest</span>
+    </div>
+    <div class="interests-row">
+      @for (item of profile.interests; track item.name) {
+        <div class="interest-chip">
+          <span class="material-symbols-outlined">{{ item.icon }}</span>
+          <span>{{ item.name }}</span>
+          <span class="chip-tooltip">{{ item.note }}</span>
+        </div>
+      }
+    </div>
+  </div>
+</section>
